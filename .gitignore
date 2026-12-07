@@ -1,0 +1,17 @@
+node_modules
+dist
+dist-electron
+out
+shots
+*.tsbuildinfo
+
+# local data: polled history, caches and kept readings from your accounts
+/data
+history.jsonl
+last-good.json
+*-cache*.json
+
+.DS_Store
+*.log
+.env
+.env.*

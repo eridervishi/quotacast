@@ -1,0 +1,41 @@
+{
+  "name": "quotacast",
+  "productName": "Quotacast",
+  "version": "0.1.0",
+  "description": "See how much of your Claude Code, Codex and Antigravity quota is left, and when it runs out. Runs locally on your Mac.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "private": true,
+  "type": "module",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "shots": "node scripts/shots.mjs",
+    "test": "node --test test/*.test.ts",
+    "app": "vite build && node scripts/build-electron.mjs && electron .",
+    "app:package": "vite build && node scripts/build-electron.mjs && electron-packager . Quotacast --platform=darwin --arch=arm64 --out=out --overwrite --app-bundle-id=local.quotacast --icon=electron/icon.icns --extend-info=electron/extend-info.plist --ignore=\"^/(src|server|electron|scripts|test|data|out|docs|public)$\" --ignore=\"^/node_modules/(?!$|koffi)\" --ignore=\"^/node_modules/koffi/(src|doc|vendor)\" --ignore=\"^/node_modules/koffi/build/koffi/(?!darwin_arm64)\""
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.1.0",
+    "koffi": "^2.16.4",
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "@types/node": "^22.10.1",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.2.1",
+    "esbuild": "^0.24.0",
+    "playwright-core": "^1.49.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.21"
+  }
+}
